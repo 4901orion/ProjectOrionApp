@@ -199,6 +199,63 @@ a {
   padding: 1rem 1.5rem;
 }
 
+.orion-audit,
+.orion-reports {
+  min-height: 100%;
+  background: #f8fafc;
+}
+
+.orion-report-select {
+  width: 160px;
+}
+
+.orion-chart-label {
+  width: 100px;
+  font-size: 0.9rem;
+}
+
+.orion-chart-value {
+  width: 30px;
+  font-size: 0.95rem;
+}
+
+.orion-progress-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+.orion-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.orion-progress-navy {
+  background: #1e3a8a;
+}
+
+.orion-days-badge {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.orion-days-alert {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.orion-days-normal {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
 @media (max-width: 767px) {
   .orion-header,
   .orion-body {
