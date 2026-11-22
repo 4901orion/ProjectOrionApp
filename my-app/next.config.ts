@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/protected/fileUpload",
+        destination: "/protected/applications",
+        permanent: false,
+      },
+    ];
+  },
   // Nextly does not support Cache Components yet.
   cacheComponents: false,
   serverExternalPackages: [
