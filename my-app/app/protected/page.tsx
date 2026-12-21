@@ -1,3 +1,9 @@
+//test auth roles.tsx getUserRoles 
+import { getCurrentUser } from "@/lib/auth/roles";
+//test server action switchRole
+import { switchRole } from "@/app/protected/role-actions";
+
+
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
@@ -22,6 +28,10 @@ const reviews = [
 ];
 
 export default async function ProtectedPage() {
+  //test auth roles.tsx getUserRoles 
+  const user = await getCurrentUser();
+  console.log("CURRENT USER", user);
+  //
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
 
@@ -31,6 +41,7 @@ export default async function ProtectedPage() {
 
   return (
     <div className="orion-dashboard p-4">
+
       <div className="mb-4">
         <h1 className="h2 fw-bold mb-1">Dashboard</h1>
         <p className="text-muted mb-0">

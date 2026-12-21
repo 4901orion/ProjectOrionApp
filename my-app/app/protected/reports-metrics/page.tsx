@@ -1,3 +1,6 @@
+import { PAGE_ROLES } from "@/lib/auth/role-config";
+import { requireRole } from "@/lib/auth/roles";
+
 type ProgressItem = {
   label: string;
   days: number;
@@ -53,7 +56,9 @@ function ProgressRows({ items }: { items: ProgressItem[] }) {
   ));
 }
 
-export default function ReportsMetricsPage() {
+export default async function ReportsMetricsPage() {
+  await requireRole(...PAGE_ROLES.reports);
+
   return (
     <div className="orion-reports p-4">
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-start mb-4 gap-3">

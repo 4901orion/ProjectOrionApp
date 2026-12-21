@@ -1,3 +1,7 @@
+import { PAGE_ROLES } from "@/lib/auth/role-config";
+import { requireRole } from "@/lib/auth/roles";
+ 
+
 const auditData = [
   {
     timestamp: "?",
@@ -8,7 +12,11 @@ const auditData = [
   },
 ];
 
-export default function AuditLogPage() {
+export default async function AuditLogPage() {
+  
+  // only allow users with the roles in PAGE_ROLES.auditLog to access this page
+  await requireRole(...PAGE_ROLES.auditLog);
+
   return (
     <div className="orion-audit p-4">
       <div className="mb-4" style={{ maxWidth: 900 }}>

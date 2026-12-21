@@ -9,9 +9,8 @@ export default function Page() {
   const router = useRouter();
 
   const onEnrolled = useCallback(() => {
-    router.push("/protected");
-    router.refresh();
-  }, [router]);
+    window.location.assign("/protected");
+  }, []);
 
   const onCancelled = async () => {
     await createClient().auth.signOut();

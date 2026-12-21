@@ -1,8 +1,12 @@
 import FileUpload from "@/components/uploads/file-upload";
+import { PAGE_ROLES } from "@/lib/auth/role-config";
+import { requireRole } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
 export default async function ApplicationsPage() {
+
+  await requireRole(...PAGE_ROLES.applications);
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;
