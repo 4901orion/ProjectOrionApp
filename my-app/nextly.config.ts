@@ -40,5 +40,11 @@ export default defineConfig({
     : [],
 
   plugins: [fb.plugin],
-  collections: [],
-});
+
+  admin: {
+    branding: {
+      logoText: "Orion Form Builder",
+      showBuilder: false,
+    }
+  }
+})
