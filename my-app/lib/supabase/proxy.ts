@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { hasEnvVars } from "../utils";
+import { SKIP_2FA } from "../auth/dev";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -69,6 +70,12 @@ export async function updateSession(request: NextRequest) {
   // for everyone else, must ask supabase auth server(getUser) wheather the user has passed 2FA or not. 
   // This is because the user can have multiple sessions and one of them may have passed 2FA while the other hasn't.
   if (
+  !SKIP_2FA &&
+  user &&
+  user.aal !== "aal2" &&
+  !request.nextUrl.pathname.startsWith("/auth"))
+  
+  if (
     user && 
     user.aal !== "aal2" &&
     !request.nextUrl.pathname.startsWith("/auth")) 
@@ -82,7 +89,11 @@ export async function updateSession(request: NextRequest) {
     {
       mfaPath = "/auth/login";
     }
-    else if ( (verifiedUser.factors ?? []).some((factor) => factor.status === "verified"))
+    else if (
+      (verifiedUser.factors ?? []).some(
+        (factor: { status: string }) => factor.status === "verified",
+      )
+    )
       {
       mfaPath = "/auth/mfa";
     } 
