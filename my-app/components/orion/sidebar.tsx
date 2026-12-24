@@ -13,7 +13,7 @@ import {
 
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 
 import { PAGE_ROLES, ROLES, type Role } from "@/lib/auth/role-config";
 
@@ -75,8 +75,10 @@ const links: SidebarLink[] =[
 ];
 
 export function OrionSidebar( {role}: {role: Role}) {
-  const pathname = usePathname();
-
+  // useSelectedLayoutSegment returns the current segment of the URL, which we can use to determine which link is active
+  const segment = useSelectedLayoutSegment();
+  const currentHref = segment ? `/protected/${segment}` : "/protected";
+  
   return (
     <aside className="orion-sidebar">
       <nav className="nav flex-column orion-nav" aria-label="Dashboard">
@@ -84,9 +86,8 @@ export function OrionSidebar( {role}: {role: Role}) {
         {/* filter the links to only show the ones that the user has the role for, then map over them to create a Link for each one */}
         {links.filter((link)=> link.roles.includes(role))
             .map(({ href, label, icon: Icon }) => {
-              const active =
-                pathname === href ||
-                (href !== "/protected" && pathname.startsWith(`${href}/`));
+              // check if the current href matches the link href to determine if it is active
+              const active = currentHref === href
 
               return (
                 <Link
